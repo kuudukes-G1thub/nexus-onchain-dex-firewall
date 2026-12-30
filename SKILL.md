@@ -1,9 +1,11 @@
 ---
 name: nexus-onchain-dex-firewall
-description: Pre-trade Base and Arbitrum ERC-20 token safety audit, multi-DEX swap preflight, 15m whale-flow toxicity, and 26-pool Fee APR vs LVR/IL regime checks via https://data.kuudukesweb3.com/mcp.
+description: Base & Arbitrum DEX safety audits, 26-pool LVR telemetry, pre-payment x402/MCP spend firewall, email/domain/URL preflight, and fail-closed schema-locked Web & PDF JSON extraction via https://data.kuudukesweb3.com/mcp.
 ---
-# NEXUS On-Chain DEX Firewall Skill
+# NEXUS Agent Execution Firewall Skill (v2.5.0)
 Connect via Streamable HTTP MCP (`https://data.kuudukesweb3.com/mcp`, 10 free preview calls/day) or REST (`https://data.kuudukesweb3.com/v1/*`).
-1. Always call `token_audit(chain, token)` before swapping unknown Base/Arbitrum tokens; abort on `HIGH_RISK`.
-2. Call `swap_preflight(chain, token_in, token_out, amount_usd)` to verify Aerodrome vs Uniswap v3 impact and toxic whale flow (`EXECUTE` / `SPLIT_ORDER` / `WAIT_TOXIC_FLOW`).
-3. Call `pool_regime(asset)` before deploying or tightening V3/CL concentrated LP ranges (`DEPLOY_NARROW` / `WIDEN_RANGE` / `PULL_LP_TOXIC`).
+1. Call `trade_verdict` or `token_audit` + `swap_preflight` before swapping Base/Arbitrum tokens; abort on `HIGH_RISK` or `BLOCK`.
+2. Call `lp_rebalance` / `pool_regime` before deploying or tightening V3/CL concentrated LP ranges (`DEPLOY_NARROW` / `WIDEN_RANGE` / `PULL_LP_TOXIC`).
+3. Call `agent_endpoint_audit(url, expected_max_usd)` before paying any third-party x402/MCP endpoint; abort on `BLOCK` or `DEAD`.
+4. Call `verify_email` / `verify_domain` / `verify_url` before outbound workflows or web fetches.
+5. Call `extract_schema(url, schema)` or `pdf_to_json(url|pdf_base64, schema)` for deterministic zero-LLM JSON extraction (returns HTTP 422 without billing on WAF blocks, scanned PDFs, or schema misses).
