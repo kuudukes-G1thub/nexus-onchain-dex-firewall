@@ -1,4 +1,4 @@
-# NEXUS Agent Execution Firewall & Utility API (v2.5.0 · MCP + x402)
+# NEXUS Agent Execution Firewall & Utility API (v2.6.0 · MCP + x402)
 
 [![Glama MCP Score](https://glama.ai/mcp/connectors/com.kuudukesweb3.data/nexus-firewall/badges/score.svg)](https://glama.ai/mcp/connectors/com.kuudukesweb3.data/nexus-firewall)
 
@@ -14,7 +14,7 @@
 ```
 *Need >10 calls/day?* Add `"headers": {"X-API-Key": "nxs_..."}` from [data.kuudukesweb3.com/buy](https://data.kuudukesweb3.com/buy) (**$19/mo Starter 1,000/day** or **$49/mo Unlimited Pro**, 0% fee USDC on Base/Arbitrum), or pay per call via **x402** (`$0.002-$0.015` USDC on Base or Arbitrum).
 
-## All 12 Endpoints & MCP Tools (v2.5.0)
+## All 12 Endpoints & MCP Tools (v2.6.0)
 | Route / MCP Tool | x402 Price | Output |
 | :--- | :---: | :--- |
 | `GET /v1/token-audit` (`token_audit`) | `$0.010` | ERC-20 bytecode/proxy flags, round-trip sell sim, `$1k/$10k/$50k` slippage, `SAFE`/`HIGH_RISK` |
@@ -32,3 +32,9 @@
 
 ## Fail-Closed Spend-Capped Client
 See [`examples/x402_budget_client.py`](examples/x402_budget_client.py) (enforces hard `MAX_SPEND_USD`, `MAX_PRICE_USD`, and `MAX_CALLS` caps so an agent can never overspend) and [`SKILL.md`](SKILL.md).
+
+### New in v2.6.0 (15 Tools + Ed25519 Signed Receipts)
+- `GET /v1/lp-backtest` (`$0.05`) / `lp_backtest`: Historical Base/Arbitrum Fee APR vs. LVR replay across 26 tracked pools.
+- `POST /v1/tx-firewall` (`$0.015`) / `tx_firewall`: Pre-sign EVM calldata decode, unlimited-approval trap detection, proxy/bytecode & `eth_call` sim.
+- `POST /v1/swap-build` (`$0.015`) / `swap_build`: Ready-to-sign Uniswap v3 `SwapRouter02` calldata with safety gate & `amountOutMinimum` slippage guard.
+- **Ed25519 Delivery Receipts:** All MCP `tools/call` & v2.6.0 REST responses include a SHA-256 payload hash + Ed25519 signature (`/.well-known/nexus-signing-key.json`).
